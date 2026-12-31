@@ -1,6 +1,19 @@
-# Bookwave 1.3 for Voice
+# Bookwave
 
-An independent, free Android downloader. Bookwave updates the independent Voxlo Downloader 1.0 and 1.1 builds. It is unaffiliated with the original Voxlo and Voice developers. The application ID is app.voxlo.voicebridge. It runs alongside both apps and does not migrate their private data.
+**Find free audiobooks on Android and save them straight to the folder your audiobook player uses.** Bookwave handles search and downloads. Voice handles playback, bookmarks and listening progress. You can also use any player that reads local audio files.
+
+Search by **title or author** across LibriVox, Internet Archive and Project Gutenberg, or paste a supported AudioAZ page, direct audio link or RSS feed. Bookwave can download a single recording or collect chapters into one book folder. You don’t need a Bookwave account or a torrent client for direct downloads.
+
+**[Download Bookwave 1.3 for Android · APK, 13.3 MB](https://github.com/dungeon-compiles/Bookwave/releases/download/v1.3/Bookwave-1.3.apk)** · [Release notes and checksum](https://github.com/dungeon-compiles/Bookwave/releases/tag/v1.3)
+
+## Download your first book
+
+1. In **Settings → Voice folder**, choose the same folder you added to [Voice](https://github.com/PaulWoitaschek/Voice). In Voice, select **Every folder is a book**.
+2. In **Discover**, start typing a title or author. For example, type `medit` and select *Meditations* by Marcus Aurelius. To use a specific AudioAZ recording, tap **+ Add link**, paste the page URL and tap **Next**.
+3. Review the recording and tap **Download**. To compare available sizes for LibriVox and Internet Archive books, set **Downloads → Audiobook size → Ask me** before choosing a book.
+4. Once the download finishes, open Voice and let it scan the shared folder. You can listen offline without moving the files yourself.
+
+Some sources only offer a web page. **Download** means Bookwave can try to save the audio. **Open** takes you to the source website. Only download recordings you have permission to save.
 
 ## New in 1.3
 
@@ -27,6 +40,8 @@ Catalog references
 - https://fmhy.net/reading#audiobooks
 
 ## Upgrade from Bookwave 1.2 or Voxlo Downloader 1.0–1.1
+
+Bookwave is an independent project, unaffiliated with Voxlo or Voice. Its Android application ID is `app.voxlo.voicebridge`. It can run alongside both apps and does not migrate their private data.
 
 Install this APK over the existing build. Use a build with the same signing certificate and application ID. Keep the previous app installed during the update. Let active transfers finish or pause them first.
 
