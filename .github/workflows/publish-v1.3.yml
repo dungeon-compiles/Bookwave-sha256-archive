@@ -10,15 +10,17 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
       - name: Verify signed APK and publish release
         env:
+          GH_REPO: dungeon-compiles/Bookwave
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
+          mkdir release
+          for file in apk.00 apk.01 notes.md; do
+            gh api -H 'Accept: application/vnd.github.raw+json' "repos/dungeon-compiles/Bookwave/contents/release/$file?ref=publish-v1.3" > "release/$file"
+          done
           cat release/apk.00 release/apk.01 > Bookwave-1.3.apk
           echo '5d07bfd482f234691ed1a9dfd4f3866bcb4e4c9590dc36e64408cdbe62393a7b  Bookwave-1.3.apk' | sha256sum --check -
-          gh release create v1.3 Bookwave-1.3.apk --target 0ddbb696b1c54b61debb387c9887c79d12e13ca0082f4419fb0d48173273da79 --title 'Bookwave 1.3' --notes-file release/notes.md
+          gh release create v1.3 Bookwave-1.3.apk --target main --title 'Bookwave 1.3' --notes-file release/notes.md
           gh release view v1.3 --json url,assets
