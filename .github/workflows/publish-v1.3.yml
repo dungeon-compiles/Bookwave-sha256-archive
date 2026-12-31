@@ -18,7 +18,7 @@ jobs:
           set -euo pipefail
           mkdir release
           for file in apk.00 apk.01 notes.md; do
-            gh api -H 'Accept: application/vnd.github.raw+json' "repos/dungeon-compiles/Bookwave/contents/release/$file?ref=publish-v1.3" > "release/$file"
+            curl -fsSL --retry 2 "https://raw.githubusercontent.com/dungeon-compiles/Bookwave/publish-v1.3/release/$file" > "release/$file"
           done
           cat release/apk.00 release/apk.01 > Bookwave-1.3.apk
           echo '5d07bfd482f234691ed1a9dfd4f3866bcb4e4c9590dc36e64408cdbe62393a7b  Bookwave-1.3.apk' | sha256sum --check -
